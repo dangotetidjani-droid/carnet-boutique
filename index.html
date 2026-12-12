@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#27368a">
+<meta name="description" content="Carnet Boutique : ventes, stock, crédits clients et bénéfices pour les petits commerçants.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:,">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carnet Boutique">
+<title>Carnet Boutique</title>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand" id="brand">Ma boutique</div><div class="date" id="today"></div></div></header>
+
+<main><div class="wrap">
+
+<!-- ACCUEIL -->
+<section data-view="home">
+  <div class="hero"><div class="hero-in"><h2 data-t>Ta boutique en ordre, sans stress</h2><p data-t>Note tes ventes, ton stock et tes crédits. Vois ton bénéfice chaque jour.</p><div id="video"></div></div></div>
+  <div class="demo" id="demo" hidden>
+    <div><b data-t>Données d'exemple.</b> <span data-t>Explore l'appli avec ces ventes inventées, puis démarre ton vrai carnet.</span></div>
+    <div class="actions"><button class="btn ochre sm" id="start-empty" type="button" data-t>Commencer mon vrai carnet</button></div>
+  </div>
+  <form class="card" id="ins-form" hidden novalidate>
+    <h3 data-t>Inscription gratuite</h3>
+    <p class="small muted" style="margin:0" data-t>Remplis ces informations pour ouvrir ton carnet. Elles sont envoyées sur WhatsApp à l'équipe Carnet Boutique, pour t'aider si tu as un souci.</p>
+    <label for="ins-nom"><span data-t>Ton nom</span><input id="ins-nom" autocomplete="name"></label>
+    <label for="ins-boutique"><span data-t>Nom de ta boutique</span><input id="ins-boutique" maxlength="40" autocomplete="organization"></label>
+    <label for="ins-type"><span data-t>Type de commerce</span><select id="ins-type">
+      <option value="" data-t>Choisis…</option><option value="Boutique / alimentation" data-t>Boutique / alimentation</option><option value="Maquis / restaurant / buvette" data-t>Maquis / restaurant / buvette</option><option value="Cosmétiques / pharmacie" data-t>Cosmétiques / pharmacie</option><option value="Quincaillerie" data-t>Quincaillerie</option><option value="Vêtements / chaussures" data-t>Vêtements / chaussures</option><option value="Téléphones / accessoires" data-t>Téléphones / accessoires</option><option value="Vente au marché" data-t>Vente au marché</option><option value="Autre" data-t>Autre</option></select></label>
+    <label for="ins-ville"><span data-t>Ville et quartier</span><input id="ins-ville" data-tp="Ex. Cotonou, Akpakpa" placeholder="Ex. Cotonou, Akpakpa"></label>
+    <label for="ins-tel"><span data-t>Ton numéro WhatsApp</span><input id="ins-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="01 23 45 67 89"></label>
+    <div class="err" id="ins-err" hidden></div>
+    <button class="btn full" type="submit" id="ins-ok" data-t>Valider mon inscription</button>
+    <div id="ins-send" hidden style="display:flex;flex-direction:column;gap:8px">
+      <p class="small" style="margin:0"><b data-t>Dernière étape :</b> <span data-t>touche le bouton vert. WhatsApp s'ouvre avec ton message prêt : appuie sur « Envoyer », puis reviens ici.</span></p>
+      <a class="btn wa full" id="ins-wa" href="#" target="_blank" rel="noopener" data-t>Envoyer sur WhatsApp et commencer</a>
+    </div>
+  </form>
+  <div class="demo" id="install" hidden>
+    <div><b data-t>Installe Carnet Boutique sur ton téléphone.</b> <span data-t>Tu l'ouvriras comme une vraie appli, même sans internet.</span></div>
+    <div class="actions"><button class="btn sm" id="install-btn" type="button" data-t>Installer l'appli</button></div>
+  </div>
+  <div class="sub-banner" id="sub-banner" hidden></div>
+  <div class="card kpi-main">
+    <div class="lbl" data-t>Bénéfice aujourd'hui</div>
+    <div class="big num" id="k-today-profit">0 F</div>
+    <div class="lbl num" id="k-today-sales">Ventes : 0 F</div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="l" data-t>Bénéfice 7 jours</div><div class="v num" id="k-week">0 F</div></div>
+    <div class="kpi"><div class="l" data-t>Bénéfice du mois</div><div class="v num" id="k-month">0 F</div></div>
+    <div class="kpi warn"><div class="l" data-t>Crédits à récupérer</div><div class="v num" id="k-debt">0 F</div></div>
+    <div class="kpi"><div class="l" data-t>Valeur du stock</div><div class="v num" id="k-stock">0 F</div></div>
+  </div>
+  <div class="card">
+    <h3 data-t>Bénéfice des 7 derniers jours</h3>
+    <div><div class="chart" id="chart"></div><div class="chart-x" id="chart-x"></div></div>
+  </div>
+  <div class="card" id="alerts-card">
+    <h3 data-t>À racheter bientôt</h3>
+    <div class="list" id="alerts"></div>
+  </div>
+  <div class="card">
+    <h3 data-t>Dernières ventes</h3>
+    <div class="list" id="recent"></div>
+  </div>
+  <div class="card" id="faq"></div>
+  <div class="card" id="sub-card">
+    <h3 data-t>Abonnement</h3>
+    <div class="sub-status" id="sub-status"></div>
+    <div class="dev-line" id="dev-line"><span class="small muted" data-t>Numéro de ton appareil</span><b class="dev num" id="dev-id"></b></div>
+    <div class="small" id="sub-pay"></div>
+    <label for="act-code" id="act-code-l"><span data-t>Code d'activation reçu</span><input id="act-code" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"></label>
+    <div class="err" id="act-err" hidden></div>
+    <button class="btn full" id="act-btn" type="button" data-t>Activer le code</button>
+  </div>
+  <div class="card">
+    <h3 data-t>Réglages</h3>
+    <label for="shop-name"><span data-t>Nom de la boutique (utilisé dans les rappels WhatsApp)</span>
+      <input id="shop-name" maxlength="40" autocomplete="off">
+    </label>
+    <a class="btn wa sm" id="resend" href="#" target="_blank" rel="noopener" hidden style="align-self:flex-start" data-t>Renvoyer mon inscription sur WhatsApp</a>
+    <div class="actions"><button class="btn danger sm" id="wipe" data-confirm data-t>Tout effacer</button><button class="btn ghost sm" id="reload-demo" data-confirm data-t>Recharger les exemples</button></div>
+  </div>
+</section>
+
+<!-- VENDRE -->
+<section data-view="sell" hidden>
+  <h2 data-t>Nouvelle vente</h2>
+  <form class="card" id="sell-form" novalidate>
+    <label for="v-prod"><span data-t>Produit</span><select id="v-prod"></select></label>
+    <div class="grid2">
+      <label for="v-qte"><span data-t>Quantité</span><input id="v-qte" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+      <label for="v-prix"><span data-t>Prix unitaire ({cur})</span><input id="v-prix" type="number" inputmode="numeric" min="0" step="5"></label>
+    </div>
+    <div class="seg" role="radiogroup" data-ta="Paiement" aria-label="Paiement">
+      <input type="radio" name="mode" id="m-cash" value="cash" checked><label for="m-cash" data-t>Payé cash</label>
+      <input type="radio" name="mode" id="m-credit" value="credit"><label for="m-credit" data-t>À crédit</label>
+    </div>
+    <div id="credit-box" hidden style="display:flex;flex-direction:column;gap:12px">
+      <label for="v-client"><span data-t>Client</span><select id="v-client"></select></label>
+      <div class="grid2" id="new-client" hidden>
+        <label for="v-cnom"><span data-t>Nom du client</span><input id="v-cnom" autocomplete="off"></label>
+        <label for="v-ctel"><span>WhatsApp</span><input id="v-ctel" type="tel" inputmode="tel" placeholder="01 23 45 67 89"></label>
+      </div>
+    </div>
+    <div class="total"><span class="muted" data-t>Total</span><b class="num" id="v-total">0 F</b></div>
+    <div class="err" id="v-err" hidden></div>
+    <button class="btn ochre full" type="submit" data-t>Enregistrer la vente</button>
+  </form>
+  <div class="card">
+    <h3 data-t>Ventes d'aujourd'hui</h3>
+    <div class="list" id="today-sales"></div>
+  </div>
+</section>
+
+<!-- STOCK -->
+<section data-view="stock" hidden>
+  <h2 data-t>Stock</h2>
+  <div class="card">
+    <h3 data-t>Mes produits</h3>
+    <div class="list" id="products"></div>
+  </div>
+  <form class="card" id="prod-form" novalidate>
+    <h3 data-t>Ajouter un produit</h3>
+    <label for="p-nom"><span data-t>Nom du produit</span><input id="p-nom" autocomplete="off" data-tp="Ex. Huile 1 L" placeholder="Ex. Huile 1 L"></label>
+    <div class="grid2">
+      <label for="p-achat"><span data-t>Prix d'achat ({cur})</span><input id="p-achat" type="number" inputmode="numeric" min="0"></label>
+      <label for="p-vente"><span data-t>Prix de vente ({cur})</span><input id="p-vente" type="number" inputmode="numeric" min="0"></label>
+    </div>
+    <label for="p-stock"><span data-t>Quantité en stock</span><input id="p-stock" type="number" inputmode="numeric" min="0" value="0"></label>
+    <div class="err" id="p-err" hidden></div>
+    <button class="btn full" type="submit" data-t>Ajouter au stock</button>
+  </form>
+</section>
+
+<!-- CREDITS -->
+<section data-view="credits" hidden>
+  <h2 data-t>Crédits clients</h2>
+  <div class="card kpi-main">
+    <div class="lbl" data-t>Total à récupérer</div>
+    <div class="big num" id="c-total">0 F</div>
+    <div class="lbl" id="c-count"></div>
+  </div>
+  <div class="list" id="debts" style="gap:12px"></div>
+  <div class="card">
+    <h3 data-t>Clients à jour</h3>
+    <div class="list" id="clean"></div>
+  </div>
+</section>
+
+</div></main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-t" data-t>Langue et pays</div>
+  <label for="sel-lang"><span data-t>Langue</span><select id="sel-lang"></select></label>
+  <label for="sel-cur"><span data-t>Monnaie</span><select id="sel-cur"></select></label>
+  <label for="sel-cc"><span data-t>Pays (numéros WhatsApp)</span><select id="sel-cc"></select></label>
+  <div class="small muted">Carnet Boutique</div>
+</div></footer>
+
+<nav class="tabs" data-ta="Navigation" aria-label="Navigation"><div class="in">
+  <button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-t>Accueil</span></button>
+  <button data-tab="sell" class="sell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span data-t>Vendre</span></button>
+  <button data-tab="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span data-t>Stock</span></button>
+  <button data-tab="credits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span data-t>Crédits</span></button>
+</div></nav>
+
+<div class="lock" id="lock" hidden role="dialog" aria-modal="true"><div class="wrap">
+  <h2 data-t>Application verrouillée</h2>
+  <p data-t>Ton essai gratuit ou ton abonnement est terminé. Tes ventes, ton stock et tes crédits sont gardés : rien n'est perdu.</p>
+  <div class="small muted" data-t>Identifiant de ton appareil</div>
+  <b class="dev num" id="lock-id"></b>
+  <a class="btn wa full" id="lock-wa" href="#" target="_blank" rel="noopener" data-t>Payer {p} FCFA via WhatsApp</a>
+  <div id="lock-cardbox" hidden style="flex-direction:column;gap:10px"><p class="small" data-t>Tu es hors d'Afrique ? Paye par carte, puis envoie ton nom et ton ID sur WhatsApp pour recevoir ton mot de passe.</p>
+    <a class="btn full" id="lock-card" href="#" target="_blank" rel="noopener" data-t>Payer par carte</a>
+    <a class="btn wa full" id="lock-paid" href="#" target="_blank" rel="noopener" data-t>J'ai payé par carte : envoyer mon ID</a></div>
+  <p class="small" data-t>Après le paiement, tu reçois un mot de passe. Tape-le ici :</p>
+  <input id="lock-code" placeholder="XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12">
+  <div class="err" id="lock-err" hidden></div>
+  <button class="btn full" id="lock-btn" type="button" data-t>Débloquer</button>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="i18n.js"></script>
+<script src="lang-en.js"></script>
+<script src="faq.js"></script>
+<script src="lock.js"></script>
+<script src="app-1.js"></script>
+<script src="app-2.js"></script>
+<script>setTimeout(function(){var m=[];if(!window.__p0)m.push('i18n.js');if(!window.__pe)m.push('lang-en.js');if(!window.__pl)m.push('lock.js');if(!window.__pf)m.push('faq.js');if(!window.__p1)m.push('app-1.js');if(!window.__p2)m.push('app-2.js');if(!getComputedStyle(document.documentElement).getPropertyValue('--indigo'))m.push('style.css');if(m.length){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:24px;font:18px system-ui';d.textContent="Fichier manquant ou incomplet sur le site : "+m.join(', ')+". Previens la personne qui t'a donne l'appli.";document.body.appendChild(d)}},1500)</script>
+</body>
+  </html>
+                                                                     

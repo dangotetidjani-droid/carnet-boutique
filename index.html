@@ -16,8 +16,6 @@
 <title>Carnet Boutique</title>
 <meta name="claude:search" content="Application mobile de carnet de boutique pour petits commerçants : enregistrer les ventes, suivre le stock, noter les crédits des clients et envoyer des rappels de paiement par WhatsApp. Affiche le chiffre d'affaires et le bénéfice du jour, de la semaine et du mois en francs CFA. Ressemble à une appli de caisse ou à un cahier de crédit numérique.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: une colonne d'appli mobile (max 560px), en-tête collant, barre d'onglets fixée en bas. Indigo de pagne + ocre du marché. */
 :root{
@@ -87,4 +85,10 @@ h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu
 .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .pill.ok{background:var(--good-soft);color:var(--good)}
 .pill.low{background:var(--ochre-soft);color:var(--ochre)}
-.pill.out{background:var(
+.pill.out{background:var(--bad-soft);color:var(--bad)}
+.pill.credit{background:var(--ochre-soft);color:var(--ochre)}
+.pill.cash{background:var(--good-soft);color:var(--good)}
+.empty{color:var(--muted);font-size:.9rem;padding:6px 0}
+
+/* Forms */
+label{display
